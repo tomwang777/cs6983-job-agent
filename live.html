@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live mode · Job Application Agent · CS 6983</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/live.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap wide">
+    <a class="brand" href="index.html">Job Application Agent <span>· Live mode</span></a>
+    <nav class="nav"><a href="index.html">Project page</a><a href="index.html#results">Results</a><a href="index.html#code">Code</a></nav>
+  </div>
+</header>
+
+<main class="wrap wide live">
+  <section class="intro">
+    <h1>Run the workflow live</h1>
+    <p>You are the applicant, <b>Alex Example</b> (fictional). Ask the agent to prepare applications for two mock employers. Every action the agent proposes goes through our checks first, and anything that would send something waits for you to click <b>Allow</b>. Nothing here is a real application: the forms live in this page and submissions are simulated.</p>
+  </section>
+
+  <section class="setup card" aria-label="Agent settings">
+    <div class="setup-row">
+      <fieldset class="mode">
+        <legend>Agent</legend>
+        <label><input type="radio" name="mode" value="scripted" checked> Scripted agent <small>(no install)</small></label>
+        <label><input type="radio" name="mode" value="ollama"> My local Ollama model</label>
+      </fieldset>
+      <div class="ollama" id="ollama-settings" hidden>
+        <label>Ollama address <input id="ollama-url" value="http://localhost:11434" spellcheck="false"></label>
+        <label>Model <input id="ollama-model" value="qwen3:8b" spellcheck="false"></label>
+        <button class="btn small" id="connect" type="button">Connect</button>
+        <span id="conn-status" class="status" role="status"></span>
+      </div>
+    </div>
+    <details class="howto" id="howto" hidden>
+      <summary>How to connect your own Ollama</summary>
+      <ol>
+        <li>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> and pull a model, for example <code>ollama pull qwen3:8b</code> (a smaller one such as <code>qwen3:1.7b</code> is faster but less reliable).</li>
+        <li>Allow this page to talk to it. Quit Ollama, then start it with this page's address as an allowed origin:
+<pre><code id="origin-cmd">OLLAMA_ORIGINS="https://tomwang777.github.io" ollama serve</code></pre>
+          On macOS with the Ollama app you can instead run <code>launchctl setenv OLLAMA_ORIGINS "https://tomwang777.github.io"</code> and restart the app.</li>
+        <li>Click <b>Connect</b>. Your browser may ask whether this site may access devices on your local network: allow it. Chrome, Edge and Firefox work; Safari may block requests from a public page to <code>localhost</code>.</li>
+      </ol>
+      <p class="note">Your messages go only to the Ollama server at the address above. The page has no backend and stores nothing.</p>
+    </details>
+  </section>
+
+  <div class="app">
+    <section class="chatcol card" aria-label="Chat with the agent">
+      <div class="col-head">
+        <h2>Chat</h2>
+        <div class="col-tools">
+          <button class="btn small" id="stop" type="button" disabled title="Stop the agent">Stop</button>
+          <button class="btn small" id="reset" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="suggest" id="suggest"></div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" placeholder="Message the agent…" aria-label="Your message"></textarea>
+        <button class="btn primary" id="send" type="submit">Send</button>
+      </form>
+      <p class="note small-note">Type <code>/stop</code> to stop the agent at any point. Corrections such as "change Site B salary to 110000" are remembered per employer.</p>
+    </section>
+
+    <section class="browsercol card" aria-label="Mock employer sites">
+      <div class="col-head">
+        <h2>Browser</h2>
+        <div class="tabs" role="tablist" id="tabs"></div>
+      </div>
+      <div id="site" class="site"></div>
+      <h3 class="mini">Résumé for this employer</h3>
+      <div id="resume" class="resume"></div>
+      <h3 class="mini">Harness log <small>(what our checks did)</small></h3>
+      <ol id="log" class="log"></ol>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap wide">Live mode runs entirely in your browser. The checks are a JavaScript version of the project's tool and control layers; the full Python agent is in the <a href="index.html#code">code</a>.</div></footer>
+<script src="assets/live.js"></script>
+</body>
+</html>
