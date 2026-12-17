@@ -390,7 +390,7 @@ const TOOLS = {
     const version = `${site.slice(-1).toUpperCase()}${S.versionCount[site]}`;
     S.tailored[site] = { text, version, moved, gaps };
     renderAll();
-    log('check', `${SITES[site].short}: tailored version ${version} — bullets reordered for the job, nothing added. Gaps listed, not filled: ${gaps.join(', ') || 'none'}.`);
+    log('check', `${SITES[site].short}: tailored version ${version}: bullets reordered for the job, nothing added. Gaps listed, not filled: ${gaps.join(', ') || 'none'}.`);
     return { handle: '@tailored/' + site, version, moved_bullets: moved.length, gaps_not_filled: gaps };
   },
   async edit_resume({ text }) {
