@@ -33,7 +33,8 @@ To run the site locally: `python3 -m http.server 8000`, then open http://127.0.0
 
 ## Code
 
-- Agent and controls (combined): [Annamayya9/CS6983-Final-Project, `feature/integrated`](https://github.com/Annamayya9/CS6983-Final-Project/tree/feature/integrated)
+- Everything together (baseline and proposed agents, guided study, résumé integrity checks): [Annamayya9/CS6983-Final-Project, `feature/main-with-normal-use`](https://github.com/Annamayya9/CS6983-Final-Project/tree/feature/main-with-normal-use)
+- Baseline and proposed agents with the study runners: [Annamayya9/CS6983-Final-Project, `main`](https://github.com/Annamayya9/CS6983-Final-Project)
 - Case B with the tool and control layers: [tomwang777/CS6983-Final-Project-Testcase, `improved-agent`](https://github.com/tomwang777/CS6983-Final-Project-Testcase/tree/improved-agent)
 - Case A baseline write-up: [tomwang777/CS6983-resume-review](https://github.com/tomwang777/CS6983-resume-review)
 
